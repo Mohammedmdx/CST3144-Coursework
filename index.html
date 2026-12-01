@@ -12,7 +12,7 @@
 
     <h1>North London After School Club</h1>
 
-    <button @click="showCart" :disabled="cart.length === 0">
+    <button @click="showCart" :disabled="cart.length === 0 && !displayCart">
         {{ displayCart ? 'Back to Lessons' : 'Checkout' }}
         ({{ cart.length }})
     </button>
@@ -101,44 +101,27 @@ createApp({
     data() {
         return {
 
-            lessons: [
-                {
-                    id: 1001,
-                    subject: "Computer Science",
-                    location: "Hendon",
-                    price: 20,
-                    availability: 5,
-                    image: "Images/computerScience.jpg",
-                    alt: "Computer Science lesson"
-                },
-                {
-                    id: 1002,
-                    subject: "Maths",
-                    location: "Wembley",
-                    price: 15,
-                    availability: 5,
-                    image: "Images/maths.jpg",
-                    alt: "Maths lesson"
-                },
-                {
-                    id: 1003,
-                    subject: "Art",
-                    location: "Camden",
-                    price: 18,
-                    availability: 5,
-                    image: "Images/art.jpg",
-                    alt: "Art lesson"
-                }
-            ],
+                    lessons: [],
 
-            cart: [],
-            displayCart: false,
-            name: "",
-            phone: "",
-            message: ""
+                cart: [],
+                displayCart: false,
+                name: "",
+                phone: "",
+                message: ""
 
-        };
-    },
+            };
+        },
+
+        mounted() {
+            fetch("http://localhost:3000/lessons")
+                .then(response => response.json())
+                .then(data => {
+                    this.lessons = data;
+                })
+                .catch(error => {
+                    console.log("Error loading lessons:", error);
+                });
+        },
 
     methods: {
 
@@ -159,11 +142,37 @@ createApp({
         },
 
         placeOrder() {
-            this.message = "Thank you " + this.name + "! Your order has been placed.";
-            this.cart = [];
-            this.name = "";
-            this.phone = "";
+    const order = {
+        name: this.name,
+        phone: this.phone,
+        lessonIds: this.cart,
+        spaces: this.cart.length
+    };
+
+    fetch("http://localhost:3000/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Order failed");
         }
+        return response.json();
+    })
+    .then(data => {
+        this.message = "Thank you " + this.name + "! Your order has been placed.";
+        this.cart = [];
+        this.name = "";
+        this.phone = "";
+    })
+    .catch(error => {
+        this.message = "Unable to place order. Please try again.";
+        console.log(error);
+    });
+}
 
     }
 
