@@ -155,7 +155,7 @@ const app = Vue.createApp({
     // Gets lessons from the server
     mounted() {
 
-        fetch("http://localhost:3000/lessons")
+        fetch("https://m01034517-after-school.onrender.com/lessons")
             .then(response => response.json())
             .then(data => {
                 this.lessons = data;
@@ -277,7 +277,7 @@ const app = Vue.createApp({
 
             };
 
-            fetch("http://localhost:3000/orders", {
+            fetch("https://m01034517-after-school.onrender.com/orders", {
 
                 method: "POST",
 
@@ -299,16 +299,44 @@ const app = Vue.createApp({
 
             })
 
-            .then(data => {
+            .then(async data => {
 
-                this.message = "Thank you " + order.name +
-                    "! Your order has been placed.";
+    try {
+        for (const lesson of this.lessons) {
+            if (order.lessonIds.includes(lesson.id)) {
 
-                this.cart = [];
-                this.name = "";
-                this.phone = "";
+                const response = await fetch(
+                    "https://m01034517-after-school.onrender.com/lessons/" + lesson._id,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            availability: lesson.availability
+                        })
+                    }
+                );
 
-            })
+                if (!response.ok) {
+                    throw new Error("Lesson update failed");
+                }
+            }
+        }
+
+        this.message = "Thank you " + order.name +
+            "! Your order has been placed.";
+
+    } catch (error) {
+        this.message = "Order saved, but spaces could not be updated.";
+        console.log(error);
+    }
+
+    this.cart = [];
+    this.name = "";
+    this.phone = "";
+
+})
 
             .catch(error => {
 
