@@ -24,6 +24,31 @@
         font: inherit;
         padding: 6px 10px;
     }
+    .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+}
+
+.lesson-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #dbe2ec;
+    border-radius: 12px;
+}
+
+.lesson-card h2 {
+    margin-top: 0;
+}
+
+.lesson-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+.lesson-card hr {
+    display: none;
+}
 </style>
 </head>
 
@@ -91,7 +116,7 @@
             <hr>
 
         </div>
-
+    </div>
     </div>
 
     <!-- Shopping cart -->
