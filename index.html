@@ -93,7 +93,10 @@ select:focus-visible {
     <div v-if="!displayCart">
 
         <h2>Available Lessons</h2>
-
+<p>
+    <label for="lesson-search">Search by subject or location</label>
+    <input id="lesson-search" type="search" v-model="lessonSearch">
+</p>
         <label>Sort by:</label>
 
         <select v-model="sortBy">
@@ -119,7 +122,7 @@ select:focus-visible {
 
         <!-- Displays lessons -->
         <div class="lesson-grid">
-    <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
+    <div class="lesson-card" v-for="lesson in visibleLessons" :key="lesson.id">
 
             <h2>{{ lesson.subject }}</h2>
 
@@ -220,6 +223,7 @@ const app = Vue.createApp({
             message: "",
             sortBy: "subject",
             sortOrder: "ascending",
+            lessonSearch: "",
             placingOrder: false
 
         };
@@ -239,7 +243,14 @@ const app = Vue.createApp({
 
     },
 
-    computed: {
+    computed: { visibleLessons() {
+    const query = this.lessonSearch.trim().toLowerCase();
+
+    return this.sortedLessons.filter(lesson =>
+        lesson.subject.toLowerCase().includes(query) ||
+        lesson.location.toLowerCase().includes(query)
+    );
+},
 
         // Sorts the lessons
         sortedLessons() {
