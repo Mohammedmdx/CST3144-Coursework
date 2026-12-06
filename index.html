@@ -67,7 +67,8 @@
         <hr>
 
         <!-- Displays lessons -->
-        <div v-for="lesson in sortedLessons" :key="lesson.id">
+        <div class="lesson-grid">
+    <div class="lesson-card" v-for="lesson in sortedLessons" :key="lesson.id">
 
             <h2>{{ lesson.subject }}</h2>
 
