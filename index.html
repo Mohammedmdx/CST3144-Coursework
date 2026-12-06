@@ -50,6 +50,31 @@
 .lesson-card hr {
     display: none;
 }
+button {
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #1d4ed8;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #1e40af;
+}
+
+button:disabled {
+    background: #e2e8f0;
+    color: #475569;
+    cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
 </style>
 </head>
 
